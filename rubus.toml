@@ -1,0 +1,35 @@
+[projekt]
+name = "rlt-simulation"
+beschreibung = "Stundenweise Jahressimulation raumlufttechnischer Anlagen mit Editor im Browser"
+python = "3.12"
+abhaengigkeiten = "requirements.txt"
+testbefehl = "pytest -q -m 'not slow'"
+neustart_bei = ["*.py", "requirements.txt", "templates/*", "static/*"]
+
+[[dienste]]
+name = "rlt-simulation"               # Unit rubus-rlt-simulation.service
+befehl = "app.py"                     # lauscht ohne RLT_-Variablen auf 127.0.0.1:20006
+neustart = "always"
+port = 20006
+health = { http = "http://127.0.0.1:20006/", erwartet = 200 }
+
+[daten]
+verzeichnisse = ["db", "logs"]        # RUBUS_DATEN/db/rlt.db, RUBUS_DATEN/logs/rlt.log
+
+[[anzeigen]]
+name = "dashboard"
+titel = "RLT-Simulation"
+dienst = "rlt-simulation"
+port = 20006
+start = "/"
+durchreichen = true
+seiten = [
+  { titel = "Start", pfad = "/" },
+  { titel = "Anlagen", pfad = "/anlagen" },
+  { titel = "Bausteine", pfad = "/bausteine" },
+  { titel = "Wetter", pfad = "/wetter" },
+]
+
+[umgebungen.prod]
+stufe = "prod"
+host = "homeserver"

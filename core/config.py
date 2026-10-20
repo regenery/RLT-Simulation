@@ -5,18 +5,27 @@ from pathlib import Path
 
 WURZEL = Path(__file__).resolve().parent.parent
 
-DB_PATH = WURZEL / "rlt.db"
-LOG_FILE = WURZEL / "rlt.log"
+# Unter Rubus ist der Checkout nur lesbar; Datenbank und Protokoll liegen dann
+# im beschreibbaren Datenordner RUBUS_DATEN (Unterordner db/ und logs/, siehe
+# [daten] in rubus.toml). Ohne RUBUS_DATEN wie bisher neben dem Code.
+_RUBUS_DATEN = os.environ.get("RUBUS_DATEN")
+if _RUBUS_DATEN:
+    DB_PATH = Path(_RUBUS_DATEN) / "db" / "rlt.db"
+    LOG_FILE = Path(_RUBUS_DATEN) / "logs" / "rlt.log"
+else:
+    DB_PATH = WURZEL / "rlt.db"
+    LOG_FILE = WURZEL / "rlt.log"
 LOG_LEVEL = os.environ.get("RLT_LOG_LEVEL", "INFO")
 
 # Sicher als Voreinstellung: nur lokal erreichbar, Debugkonsole (Werkzeug,
 # also Codeausfuehrung ueber den Browser) aus. Wer den Entwicklungsmodus mit
 # offener Debugkonsole will, schaltet ihn ausdruecklich ein (RLT_DEBUG=1) -
 # und dann am besten auch RLT_HOST nur so weit wie noetig oeffnen, nicht
-# gleich auf 0.0.0.0. Die systemd-Unit (siehe rlt-simulation.service) setzt
-# beides ohnehin explizit, diese Vorgaben greifen nur bei "python3 app.py".
+# gleich auf 0.0.0.0. Die Rubus-Unit setzt keine RLT_-Variablen, die Vorgaben
+# muessen also genau den Betrieb ergeben: 127.0.0.1:20006 (Anzeige in
+# rubus.toml und tailscale serve zeigen darauf), Debug aus.
 HOST = os.environ.get("RLT_HOST", "127.0.0.1")
-PORT = int(os.environ.get("RLT_PORT", "5055"))
+PORT = int(os.environ.get("RLT_PORT", "20006"))
 DEBUG = os.environ.get("RLT_DEBUG", "0").lower() in ("1", "true", "yes")
 SECRET_KEY = os.environ.get("RLT_SECRET_KEY", "rlt-simulation-lokal")
 

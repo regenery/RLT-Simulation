@@ -10,7 +10,7 @@ zusammengesteckt und verdrahtet, danach über einem Wetterjahr durchgerechnet.
 ```bash
 python3 -m venv venv
 source venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt   # ohne Tests: requirements.txt
 ```
 
 ## Starten (Entwicklung)
@@ -19,14 +19,15 @@ pip install -r requirements.txt
 python3 app.py
 ```
 
-Danach im Browser `http://127.0.0.1:5055` öffnen. Beim ersten Start wird die
-SQLite-Datenbank `rlt.db` angelegt. Host, Port und Debugmodus lassen sich über
+Danach im Browser `http://127.0.0.1:20006` öffnen. Beim ersten Start wird die
+SQLite-Datenbank `rlt.db` angelegt (neben dem Code, unter Rubus in
+`$RUBUS_DATEN/db/`, das Protokoll in `$RUBUS_DATEN/logs/`). Host, Port und Debugmodus lassen sich über
 Umgebungsvariablen anpassen:
 
 | Variable      | Vorgabe     | Bedeutung                                |
 |---------------|-------------|-------------------------------------------|
 | `RLT_HOST`    | `127.0.0.1` | Bind-Adresse                               |
-| `RLT_PORT`    | `5055`      | Port                                       |
+| `RLT_PORT`    | `20006`     | Port                                       |
 | `RLT_DEBUG`   | `0`         | Flask-Debugmodus (`1`/`true`/`yes` = an)   |
 
 Die Vorgaben sind bewusst sicher: nur lokal erreichbar, Debugkonsole aus. Die
@@ -39,19 +40,12 @@ Rechner, der auch von außerhalb des eigenen Arbeitsplatzes erreichbar ist
 
 ## Dauerbetrieb
 
-Auf dem Homeserver läuft die Anwendung als systemd-Dienst `rlt-simulation.service`
-(Unit-Datei unter `/etc/systemd/system/rlt-simulation.service`) auf Port `20006`,
-gebunden an `127.0.0.1` mit ausgeschaltetem Debugmodus.
-
-```bash
-sudo systemctl status rlt-simulation.service
-sudo systemctl restart rlt-simulation.service   # nach jeder Python-Änderung nötig
-journalctl -u rlt-simulation.service -f
-```
-
-Statische Dateien (`static/`, `templates/`) werden bei jeder Anfrage neu gelesen -
-ein Neustart des Dienstes ist für sie nicht nötig, für Änderungen an Python-Code
-schon.
+Unter Rubus läuft die Anwendung als `rubus-rlt-simulation.service` (siehe
+`rubus.toml`) auf `127.0.0.1:20006` mit ausgeschaltetem Debugmodus; die Unit
+setzt keine `RLT_`-Variablen, die Vorgaben oben ergeben genau diesen Betrieb.
+Datenbank und Protokoll liegen unter `$RUBUS_DATEN` (`db/rlt.db`, `logs/rlt.log`).
+Rubus zeigt die Oberfläche als Anzeige „RLT-Simulation“ (`durchreichen = true`).
+Neustart und Deploy nur über Rubus.
 
 ## Tests
 
