@@ -1,0 +1,40 @@
+# Code-Landkarte von Rubus: fachliche Bereiche dieses Projekts.
+[[bereich]]
+name = "Tests"
+text = "Automatische Tests der Bausteine, des Rechenkerns, der Wetterdaten und der Oberfläche."
+dateien = ["tests/*", "conftest.py", "test_*.py"]
+
+[[bereich]]
+name = "Werkzeuge"
+text = "Prüfskripte, die Anlagen und Vorlagen durchrechnen, gegen die Excel-Mappe abgleichen und Referenzdaten daraus ziehen."
+dateien = ["werkzeuge/*"]
+
+[[bereich]]
+name = "Bericht und Vergleich"
+text = "Wertet einen Simulationslauf als Ergebnisbericht mit Diagrammen, PDF und CSV aus und stellt mehrere Läufe einander gegenüber."
+dateien = ["core/bericht.py", "core/ausgabe.py", "core/pdf.py", "core/zeichnung.py", "core/vergleich.py", "routes/bericht.py"]
+
+[[bereich]]
+name = "Wetterdaten"
+text = "Liefert das Wetterjahr aus Open-Meteo, DWD-Testreferenzjahren und hochgeladenen Dateien samt Sonnenstand und Strahlung."
+dateien = ["core/wetter/*", "routes/wetter.py"]
+
+[[bereich]]
+name = "Vorlagen und Lehre"
+text = "Mitgelieferte Beispielanlagen, Anlagenvorlagen und Erklärtexte je Kartentyp zum Lernen und Vorführen."
+dateien = ["core/vorlagen/*", "core/lehrinhalte/*", "routes/lehre.py", "routes/katalog.py"]
+
+[[bereich]]
+name = "Anlagenbausteine"
+text = "Bausteine der Lufttechnik wie Mischkammer, Erhitzer, Kühler, Ventilator, Raum, Regler und Zeitpläne, aus denen eine Anlage zusammengesteckt wird."
+dateien = ["core/bausteine/*"]
+
+[[bereich]]
+name = "Simulationskern"
+text = "Verwaltet Anlagen und Verdrahtung, rechnet das Wetterjahr stundenweise im Hintergrund durch und prüft die Anlage auf stille Fehler."
+dateien = ["core/*"]
+
+[[bereich]]
+name = "Web-Oberfläche"
+text = "Flask-Anwendung mit Anlageneditor, Simulation und Seiten."
+dateien = ["app.py", "routes/*"]
